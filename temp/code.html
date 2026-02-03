@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Senior Portfolio | Architecture &amp; Deep-Dive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        @layer base {
+            :root {
+                --background: #F5F5F7;
+                --ink-blue: #0A192F;
+                --primary: #4725F4;
+                --secondary-ink: #1D1D1F;
+                --accent-blue: #007AFF;
+                --electric-violet: #8B5CF6;
+            }
+            body {
+                @apply bg-[var(--background)] text-[var(--ink-blue)] font-display overflow-x-hidden;
+            }
+        }
+        @layer components {
+            .char-reveal {
+                display: inline-block;
+                overflow: hidden;
+                vertical-align: bottom;
+            }
+            .circuit-line {
+                stroke-dasharray: 1000;
+                stroke-dashoffset: 1000;
+                animation: dash 8s linear infinite;
+            }
+            @keyframes dash {
+                to { stroke-dashoffset: 0; }
+            }
+            .stack-card {
+                position: sticky;
+                top: 100px;
+            }
+            .marquee-container:hover .marquee-content {
+                animation-play-state: paused;
+            }
+            @keyframes marquee {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+            .animate-marquee {
+                animation: marquee 50s linear infinite;
+            }
+            .floating-scroll {
+                animation: float 2.5s ease-in-out infinite;
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-10px); }
+            }@keyframes pulse-ring {
+                0% { transform: scale(.33); }
+                80%, 100% { opacity: 0; }
+            }
+            @keyframes pulse-dot {
+                0% { transform: scale(.8); }
+                50% { transform: scale(1); }
+                100% { transform: scale(.8); }
+            }
+            .node-pulse::before {
+                content: '';
+                position: absolute;
+                left: -4px;
+                top: -4px;
+                width: 24px;
+                height: 24px;
+                border-radius: 45px;
+                background-color: var(--primary);
+                animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "ink-blue": "#0A192F",
+                        "off-white": "#F5F5F7",
+                        "primary": "#4725F4",
+                        "electric-violet": "#8B5CF6",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="selection:bg-ink-blue selection:text-white">
+<header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b border-black/5 bg-white/60 px-6 lg:px-20 py-5">
+<div class="max-w-[1400px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary font-bold">polyline</span>
+<h2 class="text-sm font-extrabold tracking-[0.2em] uppercase">Architect.IO</h2>
+</div>
+<nav class="hidden md:flex items-center gap-12">
+<a class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors" href="#intro">Intro</a>
+<a class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors" href="#ecosystem">Stack</a>
+<a class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors" href="#journey">Journey</a>
+<a class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors" href="#projects">Work</a>
+</nav>
+<button class="bg-ink-blue text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-primary transition-all">
+            Get in Touch
+        </button>
+</div>
+</header>
+<main>
+<section class="min-h-screen flex flex-col items-center justify-center px-6 relative pt-20" id="intro">
+<div class="max-w-5xl text-center">
+<h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter leading-[1.05] text-ink-blue mb-10">
+                Architecting digital experiences with <span class="text-primary italic">precision</span> and <span class="text-primary">scale.</span>
+</h1>
+<div class="max-w-2xl mx-auto space-y-8">
+<p class="text-xl md:text-2xl text-ink-blue/70 font-light leading-relaxed">
+                    Senior Full-Stack Engineer specializing in <span class="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Flutter</span>, <span class="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Vue</span>, and <span class="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Laravel</span>. I build high-performance applications where engineering meets motion.
+                </p>
+<div class="flex items-center justify-center gap-6 pt-8">
+<button class="px-8 py-4 bg-ink-blue text-white rounded-xl font-bold hover:scale-105 transition-transform flex items-center gap-2">
+                        View Projects <span class="material-symbols-outlined">south</span>
+</button>
+<button class="px-8 py-4 border border-ink-blue/20 rounded-xl font-bold hover:bg-white transition-colors">
+                        Technical Bio
+                    </button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+<span class="text-[10px] font-black uppercase tracking-[0.3em] opacity-40">Scroll to Explore</span>
+<div class="floating-scroll w-px h-12 bg-gradient-to-b from-primary to-transparent"></div>
+</div>
+</section>
+<section class="py-32 px-6 md:px-20 max-w-[1400px] mx-auto" id="ecosystem">
+<div class="flex flex-col md:flex-row items-baseline gap-4 mb-20">
+<h2 class="text-5xl font-black tracking-tighter">Technical Ecosystem.</h2>
+<p class="text-ink-blue/50 text-lg">Orchestrated solutions for modern scale.</p>
+</div>
+<div class="relative grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-10" preserveAspectRatio="none">
+<path class="circuit-line" d="M0,50 Q150,50 150,200 T300,350" fill="none" stroke="var(--primary)" stroke-width="2"></path>
+<path class="circuit-line" d="M600,0 L600,400" fill="none" stroke="var(--primary)" stroke-width="2"></path>
+</svg>
+<div class="group bg-white p-8 rounded-2xl border border-black/5 hover:border-primary/30 transition-all hover:shadow-2xl hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-primary mb-4 block">flutter_dash</span>
+<h3 class="font-bold text-lg">Flutter</h3>
+<p class="text-xs uppercase tracking-widest text-ink-blue/40 mt-1">Cross-Platform</p>
+</div>
+<div class="group bg-white p-8 rounded-2xl border border-black/5 hover:border-primary/30 transition-all hover:shadow-2xl hover:-translate-y-2 lg:mt-12">
+<span class="material-symbols-outlined text-4xl text-green-500 mb-4 block">token</span>
+<h3 class="font-bold text-lg">Vue.js</h3>
+<p class="text-xs uppercase tracking-widest text-ink-blue/40 mt-1">Frontend Arch</p>
+</div>
+<div class="group bg-white p-8 rounded-2xl border border-black/5 hover:border-primary/30 transition-all hover:shadow-2xl hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-orange-500 mb-4 block">dns</span>
+<h3 class="font-bold text-lg">Laravel</h3>
+<p class="text-xs uppercase tracking-widest text-ink-blue/40 mt-1">Core Systems</p>
+</div>
+<div class="group bg-white p-8 rounded-2xl border border-black/5 hover:border-primary/30 transition-all hover:shadow-2xl hover:-translate-y-2 lg:mt-12">
+<span class="material-symbols-outlined text-4xl text-pink-500 mb-4 block">animation</span>
+<h3 class="font-bold text-lg">GSAP</h3>
+<p class="text-xs uppercase tracking-widest text-ink-blue/40 mt-1">Motion Engine</p>
+</div>
+<div class="group bg-white p-8 rounded-2xl border border-black/5 hover:border-primary/30 transition-all hover:shadow-2xl hover:-translate-y-2">
+<span class="material-symbols-outlined text-4xl text-blue-400 mb-4 block">database</span>
+<h3 class="font-bold text-lg">PostgreSQL</h3>
+<p class="text-xs uppercase tracking-widest text-ink-blue/40 mt-1">Persistence</p>
+</div>
+<div class="group bg-white p-8 rounded-2xl border border-black/5 hover:border-primary/30 transition-all hover:shadow-2xl hover:-translate-y-2 lg:mt-12">
+<span class="material-symbols-outlined text-4xl text-indigo-400 mb-4 block">cloud</span>
+<h3 class="font-bold text-lg">Docker</h3>
+<p class="text-xs uppercase tracking-widest text-ink-blue/40 mt-1">Deployment</p>
+</div>
+</div>
+</section>
+<section class="py-32 px-6 md:px-20 max-w-6xl mx-auto" id="journey">
+<div class="mb-24 text-center">
+<h2 class="text-5xl font-black mb-4">Professional Journey</h2>
+<p class="text-ink-blue/50 text-lg">A decade of architecting scalable systems.</p>
+</div>
+<div class="relative">
+<div class="absolute left-1/2 top-0 bottom-0 w-1 bg-black/5 -translate-x-1/2 hidden md:block">
+<div class="absolute top-0 left-0 w-full h-[70%] bg-gradient-to-b from-electric-violet to-primary shadow-[0_0_15px_rgba(71,37,244,0.4)]"></div>
+</div>
+<div class="space-y-32">
+<div class="relative flex flex-col md:flex-row items-center justify-center group">
+<div class="absolute left-1/2 -translate-x-1/2 z-10 hidden md:block">
+<div class="size-4 bg-primary rounded-full border-4 border-[var(--background)] node-pulse shadow-lg"></div>
+</div>
+<div class="w-full md:w-1/2 md:pr-16 md:text-right mb-8 md:mb-0">
+<span class="text-sm font-black text-primary tracking-widest uppercase mb-2 block">2021 — Present</span>
+<h3 class="text-3xl font-extrabold text-ink-blue mb-2">Lead Systems Architect</h3>
+<p class="text-lg font-bold text-ink-blue/40 uppercase tracking-tighter">Enterprise Core Dev</p>
+</div>
+<div class="w-full md:w-1/2 md:pl-16">
+<div class="bg-white p-8 rounded-3xl border border-black/5 shadow-sm hover:shadow-xl transition-all duration-500 transform group-hover:-translate-y-1">
+<p class="text-lg leading-relaxed text-ink-blue/80 italic mb-6">"Revolutionizing the legacy pipeline through modularization and motion."</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-bold uppercase rounded-md">Vue 3</span>
+<span class="px-3 py-1 bg-orange-50 text-orange-600 text-[10px] font-bold uppercase rounded-md">Laravel</span>
+<span class="px-3 py-1 bg-indigo-50 text-indigo-600 text-[10px] font-bold uppercase rounded-md">Docker</span>
+</div>
+<ul class="space-y-3 text-sm text-ink-blue/60 font-medium">
+<li class="flex gap-2"><span class="material-symbols-outlined text-primary text-xs mt-0.5">check_circle</span> Led migration of 14-engineer team to micro-frontends.</li>
+<li class="flex gap-2"><span class="material-symbols-outlined text-primary text-xs mt-0.5">check_circle</span> Maintained 99.9% uptime for 2M+ daily request API.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="relative flex flex-col md:flex-row items-center justify-center group">
+<div class="absolute left-1/2 -translate-x-1/2 z-10 hidden md:block">
+<div class="size-4 bg-primary rounded-full border-4 border-[var(--background)] node-pulse shadow-lg opacity-80"></div>
+</div>
+<div class="w-full md:w-1/2 md:pr-16 md:text-right mb-8 md:mb-0">
+<span class="text-sm font-black text-primary tracking-widest uppercase mb-2 block">2018 — 2021</span>
+<h3 class="text-3xl font-extrabold text-ink-blue mb-2">Senior Full-Stack Engineer</h3>
+<p class="text-lg font-bold text-ink-blue/40 uppercase tracking-tighter">FinTech Innovations</p>
+</div>
+<div class="w-full md:w-1/2 md:pl-16">
+<div class="bg-white p-8 rounded-3xl border border-black/5 shadow-sm hover:shadow-xl transition-all duration-500 transform group-hover:-translate-y-1">
+<p class="text-lg leading-relaxed text-ink-blue/80 italic mb-6">"Bridging the gap between high-security backend and fluid mobile UX."</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-cyan-50 text-cyan-600 text-[10px] font-bold uppercase rounded-md">Flutter</span>
+<span class="px-3 py-1 bg-red-50 text-red-600 text-[10px] font-bold uppercase rounded-md">Redis</span>
+<span class="px-3 py-1 bg-purple-50 text-purple-600 text-[10px] font-bold uppercase rounded-md">WebSockets</span>
+</div>
+<ul class="space-y-3 text-sm text-ink-blue/60 font-medium">
+<li class="flex gap-2"><span class="material-symbols-outlined text-primary text-xs mt-0.5">check_circle</span> Developed cross-platform banking app with biometric auth.</li>
+<li class="flex gap-2"><span class="material-symbols-outlined text-primary text-xs mt-0.5">check_circle</span> Implemented real-time ledger sync orchestration.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="relative flex flex-col md:flex-row items-center justify-center group opacity-60">
+<div class="absolute left-1/2 -translate-x-1/2 z-10 hidden md:block">
+<div class="size-4 bg-gray-300 rounded-full border-4 border-[var(--background)] shadow-lg"></div>
+</div>
+<div class="w-full md:w-1/2 md:pr-16 md:text-right mb-8 md:mb-0">
+<span class="text-sm font-black text-ink-blue/40 tracking-widest uppercase mb-2 block">2015 — 2018</span>
+<h3 class="text-3xl font-extrabold text-ink-blue mb-2">Full Stack Developer</h3>
+<p class="text-lg font-bold text-ink-blue/40 uppercase tracking-tighter">StartupHub</p>
+</div>
+<div class="w-full md:w-1/2 md:pl-16">
+<div class="bg-white p-8 rounded-3xl border border-black/5 shadow-sm hover:shadow-xl transition-all duration-500 transform group-hover:-translate-y-1">
+<p class="text-lg leading-relaxed text-ink-blue/80 italic mb-6">"Scaling product lifecycle from zero to deployment."</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase rounded-md">PHP</span>
+<span class="px-3 py-1 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase rounded-md">MySQL</span>
+<span class="px-3 py-1 bg-gray-100 text-gray-600 text-[10px] font-bold uppercase rounded-md">jQuery</span>
+</div>
+<ul class="space-y-3 text-sm text-ink-blue/60 font-medium">
+<li class="flex gap-2"><span class="material-symbols-outlined text-gray-400 text-xs mt-0.5">check_circle</span> Built MVP for SaaS platform handling 50k users.</li>
+<li class="flex gap-2"><span class="material-symbols-outlined text-gray-400 text-xs mt-0.5">check_circle</span> Architected first-gen cloud deployment strategy.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 bg-white overflow-hidden" id="projects">
+<div class="px-6 md:px-20 mb-16 max-w-[1400px] mx-auto flex justify-between items-end">
+<div>
+<h2 class="text-5xl font-black tracking-tighter">Pet Projects.</h2>
+<p class="text-ink-blue/40 mt-2">Deep-dives into system architecture.</p>
+</div>
+<div class="flex gap-2">
+<div class="p-3 border border-black/5 rounded-full hover:bg-ink-blue hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</div>
+<div class="p-3 border border-black/5 rounded-full hover:bg-ink-blue hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="marquee-container overflow-hidden whitespace-nowrap">
+<div class="flex gap-10 animate-marquee marquee-content w-max px-6">
+<div class="w-[800px] bg-off-white rounded-[2.5rem] border border-black/5 p-4 flex gap-6 group cursor-pointer">
+<div class="w-1/2 aspect-[4/3] rounded-[2rem] overflow-hidden bg-ink-blue relative shadow-xl">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDOKJMYTF5pkTpf2NsNWIumLGxVbwN2dqHQ1ols8fCxnwFlqkXPZSb16JQn8eQu6h4i3NeEW3O5aeMbX_klWxOUda2yr5-RqToAWfXvZDioMeUtgaiLYQ8UeTKdj_uXnBio4WUwoOgmztKzNyeiURMTRlqQymsc-HbpNwcT78UyhajQkVS_vwACrKlc5PrEbf9b-nQTIXPsiQKWe7y42_4E5_UqwAjSZttoPh9kfDrMAXSyK-2RgzGmTiV6NQJNFVpk5tziVuoeeYI');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+<div>
+<h4 class="text-2xl font-bold text-white">NeuralSynth V2</h4>
+<p class="text-white/70 text-sm">AI Audio Analysis Suite</p>
+</div>
+</div>
+</div>
+<div class="w-1/2 p-4 flex flex-col justify-center space-y-6">
+<div class="space-y-2">
+<span class="text-[10px] font-black uppercase tracking-widest text-primary">System Architecture</span>
+<div class="p-4 rounded-xl bg-white border border-black/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-orange-500">api</span>
+<span class="text-sm font-bold font-mono">Laravel API</span>
+</div>
+<span class="material-symbols-outlined text-xs text-ink-blue/20">sync_alt</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-500">javascript</span>
+<span class="text-sm font-bold font-mono">Vue 3</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-2"><div class="size-1.5 rounded-full bg-primary"></div><span class="text-xs font-medium text-ink-blue/60">Dependency Graph: Tensor.js → WebAudio</span></div>
+<div class="flex items-center gap-2"><div class="size-1.5 rounded-full bg-primary"></div><span class="text-xs font-medium text-ink-blue/60">State Management: Pinia / Persisted</span></div>
+<div class="flex items-center gap-2"><div class="size-1.5 rounded-full bg-primary"></div><span class="text-xs font-medium text-ink-blue/60">Real-time: Socket.io Integration</span></div>
+</div>
+<button class="w-full py-3 bg-white border border-black/10 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-ink-blue hover:text-white transition-all">
+                            Expand Deep-Dive
+                        </button>
+</div>
+</div>
+<div class="w-[800px] bg-off-white rounded-[2.5rem] border border-black/5 p-4 flex gap-6 group cursor-pointer">
+<div class="w-1/2 aspect-[4/3] rounded-[2rem] overflow-hidden bg-ink-blue relative shadow-xl">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPkoH2GVCVedDFo9bwmb6YbB7yMgt93fteX4gYVfNJDLjr1mueBwhxuPGLmByGryEcTF_7JufZZ8LcLy6ao-_d8TFt_Y1ewCpL1syRUBuKvtNFxSmjtWKeWjtQ7XXG1L0o9XKbIF1EnBTQHOhazAVK3nebs86LD4TpHmbo5n9MRMErm3atBTWcbVEeSHiFuOW00iCvWpHpSnjpqNrZUs9iB5AijdgjfvT6wd2WpPH8sJOpDR-HHtM1UrgAetTsG4DoFBVCynupXUw');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+<div>
+<h4 class="text-2xl font-bold text-white">VaultStream</h4>
+<p class="text-white/70 text-sm">Fintech Real-time Tracker</p>
+</div>
+</div>
+</div>
+<div class="w-1/2 p-4 flex flex-col justify-center space-y-6">
+<div class="space-y-2">
+<span class="text-[10px] font-black uppercase tracking-widest text-primary">System Architecture</span>
+<div class="p-4 rounded-xl bg-white border border-black/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">flutter_dash</span>
+<span class="text-sm font-bold font-mono">Flutter App</span>
+</div>
+<span class="material-symbols-outlined text-xs text-ink-blue/20">link</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-purple-500">bolt</span>
+<span class="text-sm font-bold font-mono">Redis Queue</span>
+</div>
+</div>
+</div>
+<div class="space-y-3 text-ink-blue/60">
+<div class="flex items-center gap-2"><div class="size-1.5 rounded-full bg-primary"></div><span class="text-xs font-medium">Architecture: Bloc Pattern Management</span></div>
+<div class="flex items-center gap-2"><div class="size-1.5 rounded-full bg-primary"></div><span class="text-xs font-medium">E2E Encryption: RSA/AES Hybrid</span></div>
+<div class="flex items-center gap-2"><div class="size-1.5 rounded-full bg-primary"></div><span class="text-xs font-medium">Gateway: Go-Microservices</span></div>
+</div>
+<button class="w-full py-3 bg-white border border-black/10 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-ink-blue hover:text-white transition-all">
+                            Expand Deep-Dive
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="py-24 px-6 md:px-20 max-w-[1400px] mx-auto border-t border-black/5" id="contact">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20 mb-20">
+<div class="space-y-8">
+<h2 class="text-6xl font-black text-ink-blue tracking-tighter leading-[0.9]">Let's build with <span class="text-primary italic">intent.</span></h2>
+<p class="text-ink-blue/60 text-xl max-w-md">Currently available for senior architectural consulting and technical leadership roles.</p>
+<div class="flex gap-4">
+<div class="size-14 rounded-2xl bg-white border border-black/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all cursor-pointer"><span class="material-symbols-outlined">alternate_email</span></div>
+<div class="size-14 rounded-2xl bg-white border border-black/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all cursor-pointer"><span class="material-symbols-outlined">hub</span></div>
+<div class="size-14 rounded-2xl bg-white border border-black/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all cursor-pointer"><span class="material-symbols-outlined">share</span></div>
+</div>
+</div>
+<div class="bg-white p-10 rounded-[2.5rem] border border-black/5 shadow-xl">
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-[10px] font-black uppercase tracking-widest text-ink-blue/40">Inquiry Subject</label>
+<input class="w-full bg-off-white border-transparent rounded-xl p-4 focus:ring-primary focus:border-primary outline-none text-ink-blue font-bold" placeholder="Technical Architecture Review" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-black uppercase tracking-widest text-ink-blue/40">Details</label>
+<textarea class="w-full bg-off-white border-transparent rounded-xl p-4 focus:ring-primary focus:border-primary outline-none text-ink-blue" placeholder="Briefly describe the scale of your project..." rows="4"></textarea>
+</div>
+<button class="w-full bg-ink-blue text-white py-5 rounded-xl font-black uppercase tracking-widest hover:bg-primary transition-all flex items-center justify-center gap-3">
+                        Initialize Collaboration <span class="material-symbols-outlined">arrow_outward</span>
+</button>
+</form>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center py-10 border-t border-black/5 gap-6 text-[10px] font-black uppercase tracking-[0.2em] text-ink-blue/30">
+<p>© 2024 ARCHITECT.IO — BUILT FOR PERFORMANCE</p>
+<div class="flex gap-8">
+<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="hover:text-primary transition-colors" href="#">Github</a>
+<a class="hover:text-primary transition-colors" href="#">Dribbble</a>
+</div>
+</div>
+</footer>
+</main>
+<div class="fixed bottom-10 right-10 z-50 hidden lg:block">
+<div class="bg-white/80 backdrop-blur-xl border border-black/5 p-5 rounded-2xl flex items-center gap-5 shadow-2xl">
+<div class="relative size-14">
+<svg class="size-full -rotate-90" viewBox="0 0 36 36">
+<circle class="stroke-black/5" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100" stroke-dashoffset="40" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-primary">60%</div>
+</div>
+<div class="space-y-1">
+<div class="text-[9px] font-black text-ink-blue/30 uppercase tracking-[0.2em]">Architecture Review</div>
+<div class="text-xs font-bold text-ink-blue">System Deep-Dive</div>
+</div>
+</div>
+</div>
+
+</body></html>

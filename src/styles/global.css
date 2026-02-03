@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #F5F5F7;
+  --color-ink-blue: #0A192F;
+  --color-primary: #4725F4;
+  --color-secondary-ink: #1D1D1F;
+  --color-accent-blue: #007AFF;
+  --color-electric-violet: #8B5CF6;
+  --color-off-white: #F5F5F7;
+
+  --font-display: "Manrope", sans-serif;
+}
+
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 20px currentColor;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-background);
+  color: var(--color-ink-blue);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-ink-blue);
+  color: white;
+}

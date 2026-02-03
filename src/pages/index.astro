@@ -1,15 +1,64 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero";
+import Ecosystem from "../components/Ecosystem";
+import Journey from "../components/Journey";
+import Projects from "../components/Projects";
+import Contact from "../components/Contact";
+import ScrollProgress from "../components/ScrollProgress";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Senior Portfolio | Architecture & Deep-Dive">
+    <main>
+        <ScrollProgress client:load />
+
+        <header
+            class="fixed top-0 left-0 w-full z-40 backdrop-blur-md border-b border-black/5 bg-white/60 px-6 lg:px-20 py-5"
+        >
+            <div
+                class="max-w-[1400px] mx-auto flex items-center justify-between"
+            >
+                <div class="flex items-center gap-2">
+                    <span
+                        class="material-symbols-outlined text-primary font-bold"
+                        >polyline</span
+                    >
+                    <h2
+                        class="text-sm font-extrabold tracking-[0.2em] uppercase"
+                    >
+                        Architect.IO
+                    </h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-12">
+                    <a
+                        class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors"
+                        href="#intro">Intro</a
+                    >
+                    <a
+                        class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors"
+                        href="#ecosystem">Stack</a
+                    >
+                    <a
+                        class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors"
+                        href="#journey">Journey</a
+                    >
+                    <a
+                        class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors"
+                        href="#projects">Work</a
+                    >
+                </nav>
+                <button
+                    class="bg-ink-blue text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-primary transition-all"
+                >
+                    Get in Touch
+                </button>
+            </div>
+        </header>
+
+        <Hero client:load />
+        <Ecosystem client:visible />
+        <Journey client:visible />
+        <Projects client:visible />
+        <Contact client:visible />
+    </main>
+</Layout>
