@@ -4,9 +4,11 @@ const stacks = [
     { icon: "flutter_dash", name: "Flutter", role: "Cross-Platform", color: "text-blue-500" },
     { icon: "token", name: "Vue.js", role: "Frontend Arch", color: "text-green-500" },
     { icon: "dns", name: "Laravel", role: "Core Systems", color: "text-orange-500" },
-    { icon: "animation", name: "Motion", role: "Motion Engine", color: "text-pink-500" }, // Changed from GSAP to Motion since we're using it now
+    { icon: "smartphone", name: "Expo / React Native", role: "Mobile App Default", color: "text-blue-500" },
+    { icon: "layers", name: "Next.js", role: "React Framework", color: "text-gray-800" },
     { icon: "database", name: "PostgreSQL", role: "Persistence", color: "text-blue-400" },
-    { icon: "cloud", name: "Docker", role: "Deployment", color: "text-indigo-400" },
+    { icon: "deployed_code", name: "Docker", role: "Deployment", color: "text-indigo-400" },
+    { icon: "cloud", name: "AWS", role: "Cloud Infrastructure", color: "text-orange-400" },
 ];
 
 export default function Ecosystem() {

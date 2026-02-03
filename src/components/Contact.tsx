@@ -69,6 +69,7 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-col md:flex-row justify-between items-center py-10 border-t border-black/5 gap-6 text-[10px] font-black uppercase tracking-[0.2em] text-ink-blue/30">            
+                <p>© 2026 Robin Andrei Serrano — BUILT FOR PERFORMANCE</p>
                 <div className="flex gap-8">
                     <a className="hover:text-primary transition-colors" href="#">LinkedIn</a>
                     <a className="hover:text-primary transition-colors" href="#">Github</a>

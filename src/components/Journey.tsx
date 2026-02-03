@@ -3,30 +3,52 @@ import { motion, useScroll, useTransform } from "motion/react";
 
 const milestones = [
     {
-        year: "2021 — Present",
-        title: "Lead Systems Architect",
-        company: "Enterprise Core Dev",
-        quote: "Revolutionizing the legacy pipeline through modularization and motion.",
-        tech: ["Vue 3", "Laravel", "Docker"],
-        points: ["Led migration of 14-engineer team to micro-frontends.", "Maintained 99.9% uptime for 2M+ daily request API."],
+        year: "May 2024 — Present",
+        title: "Senior Mobile Developer",
+        company: "Australian Outsource Desk",
+        quote: "Architected a Sales Commission ecosystem to automate complex financial breakdowns.",
+        tech: ["Flutter", "Laravel", "Odoo"],
+        points: [
+            "Architected a Sales Commission ecosystem (Flutter + Laravel) to automate complex financial breakdowns.",
+            "Led development of a customer retention app with smart reminders, directly impacting reorder rates.",
+            "Optimized operations by building internal tools that sync with Odoo for automated carrier exports."
+        ],
         color: "bg-primary"
     },
     {
-        year: "2018 — 2021",
-        title: "Senior Full-Stack Engineer",
-        company: "FinTech Innovations",
-        quote: "Bridging the gap between high-security backend and fluid mobile UX.",
-        tech: ["Flutter", "Redis", "WebSockets"],
-        points: ["Developed cross-platform banking app with biometric auth.", "Implemented real-time ledger sync orchestration."],
-        color: "bg-primary" // Using primary for consistency, or could vary
+        year: "Jan 2023 — Feb 2024",
+        title: "Mid Mobile Developer",
+        company: "Revdojo",
+        quote: "Developed a modular, white-label LMS app using BLoC and Clean Architecture.",
+        tech: ["Flutter", "BLoC", "Firebase"],
+        points: [
+            "Developed a modular, white-label LMS app for the automotive industry using BLoC and Clean Architecture.",
+            "Automated the release lifecycle via Codemagic, significantly reducing manual deployment overhead.",
+            "Implemented dynamic feature toggling via Firebase Remote Config for instant app updates."
+        ],
+        color: "bg-primary"
     },
     {
-        year: "2015 — 2018",
-        title: "Full Stack Developer",
-        company: "StartupHub",
-        quote: "Scaling product lifecycle from zero to deployment.",
-        tech: ["PHP", "MySQL", "jQuery"],
-        points: ["Built MVP for SaaS platform handling 50k users.", "Architected first-gen cloud deployment strategy."],
+        year: "Oct 2021 — Dec 2022",
+        title: "Mobile Developer",
+        company: "Posbang Corporation",
+        quote: "Managed the end-to-end publishing process for Project Management and HR mobile applications.",
+        tech: ["Mobile Dev", "Optimization", "Scalability"],
+        points: [
+            "Managed the end-to-end publishing process for Project Management and HR mobile applications.",
+            "Refactored legacy codebases to resolve performance bottlenecks and extend application scalability."
+        ],
+        color: "bg-gray-300"
+    },
+    {
+        year: "Jul 2021 — Aug 2021",
+        title: "Flutter Developer Trainee",
+        company: "FFUF Manila",
+        quote: "Completed intensive bootcamp focusing on OOP, Scrum, and DevOps best practices.",
+        tech: ["Flutter", "OOP", "Scrum"],
+        points: [
+            "Completed intensive bootcamp focusing on OOP, Scrum, and DevOps best practices."
+        ],
         color: "bg-gray-300"
     },
 ];
@@ -59,7 +81,7 @@ export default function Journey() {
                     transition={{ duration: 0.6, delay: 0.2 }}
                     viewport={{ once: true }}
                 >
-                    A decade of architecting scalable systems.
+                    Four years of high-impact engineering—and counting.
                 </motion.p>
             </div>
 
