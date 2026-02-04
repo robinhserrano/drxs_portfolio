@@ -25,3 +25,6 @@ Thumbs.db
 # Editor directories
 .vscode/
 .idea/
+
+# Local Netlify folder
+.netlify

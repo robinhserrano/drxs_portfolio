@@ -72,7 +72,7 @@ export default function Hero() {
                     variants={itemVariants}
                 >
                     <p className="text-xl md:text-2xl text-ink-blue/70 font-light leading-relaxed">
-                        Senior Full-Stack Engineer specializing in <span className="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Flutter</span>, <span className="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Vue</span>, and <span className="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Laravel</span>. I build high-performance applications where engineering meets motion.
+                        Senior Mobile Developer specializing in <span className="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Flutter</span>, <span className="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Vue</span>, and <span className="font-semibold text-ink-blue underline decoration-primary decoration-2 underline-offset-4">Laravel</span>. I build high-performance applications where engineering meets motion.
                     </p>
 
                     <motion.div
