@@ -36,15 +36,15 @@ import Contact from "../components/Contact";
                     >
                     <a
                         class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors"
+                        href="#projects">Work</a
+                    >
+                    <a
+                        class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors"
                         href="#ecosystem">Stack</a
                     >
                     <a
                         class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors"
                         href="#journey">Journey</a
-                    >
-                    <a
-                        class="text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors"
-                        href="#projects">Work</a
                     >
                 </nav>
                 <button
@@ -56,9 +56,9 @@ import Contact from "../components/Contact";
         </header>
 
         <Hero client:load />
+        <Projects client:visible />
         <Ecosystem client:visible />
         <Journey client:visible />
-        <Projects client:visible />
         <Contact client:visible />
     </main>
 </Layout>
