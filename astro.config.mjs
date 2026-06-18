@@ -7,6 +7,7 @@ import netlify from '@astrojs/netlify';
 export default defineConfig({
   integrations: [react()],
   adapter: netlify(),
+  output: 'server',
 
   vite: {
     plugins: [tailwindcss()]

@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 const milestones = [
     {
         year: "May 2024 — Present",
-        title: "Senior Mobile Developer",
+        title: "Full Stack Developer",
         company: "Australian Outsource Desk",
         quote: "Architected a Sales Commission ecosystem to automate complex financial breakdowns.",
         tech: ["Flutter", "Laravel", "Odoo"],
