@@ -53,7 +53,7 @@ export default function Hero() {
             >
                 <motion.div variants={itemVariants} className="mb-6 mt-12">
                     <h2 className="text-sm font-extrabold tracking-[0.2em] uppercase text-primary">
-                        Senior Full Stack Developer
+                        Full Stack Developer
                     </h2>
                 </motion.div>
 
@@ -86,19 +86,23 @@ export default function Hero() {
                         variants={itemVariants}
                     >
                         <motion.button
+                            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                             className="px-8 py-4 bg-ink-blue text-white rounded-xl font-bold flex items-center justify-center gap-2 w-full sm:w-auto"
                             whileHover={{ scale: 1.05, backgroundColor: "#4725F4" }}
                             whileTap={{ scale: 0.95 }}
                         >
-                            View My Work <span className="material-symbols-outlined text-sm">arrow_outward</span>
+                            View My Work <span className="material-symbols-outlined text-sm">arrow_downward</span>
                         </motion.button>
-                        <motion.button
+                        <motion.a
+                            href="/Robin-Andrei-Serrano-2026-CV.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="px-8 py-4 border border-ink-blue/20 rounded-xl font-bold bg-transparent text-ink-blue flex items-center justify-center gap-2 w-full sm:w-auto"
                             whileHover={{ scale: 1.05, backgroundColor: "#FFFFFF", borderColor: "transparent" }}
                             whileTap={{ scale: 0.95 }}
                         >
-                            Download Resume <span className="material-symbols-outlined text-sm">download</span>
-                        </motion.button>
+                            View Resume <span className="material-symbols-outlined text-sm">open_in_new</span>
+                        </motion.a>
                     </motion.div>
                 </motion.div>
 

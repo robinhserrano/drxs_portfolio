@@ -15,7 +15,7 @@ export default function Contact() {
                         Let's build with <span className="text-primary italic">intent.</span>
                     </motion.h2>
                     <p className="text-ink-blue/60 text-xl max-w-md">Currently available for senior architectural consulting and technical leadership roles.</p>
-                    <div className="flex gap-4">
+                    {/* <div className="flex gap-4">
                         {["alternate_email", "hub", "share"].map((icon, i) => (
                             <motion.div
                                 key={icon}
@@ -30,7 +30,7 @@ export default function Contact() {
                                 <span className="material-symbols-outlined">{icon}</span>
                             </motion.div>
                         ))}
-                    </div>
+                    </div> */}
                 </div>
 
                 <motion.div
@@ -40,35 +40,25 @@ export default function Contact() {
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true }}
                 >
-                    <form className="space-y-6">
-                        <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-ink-blue/40">Inquiry Subject</label>
-                            <input
-                                className="w-full bg-off-white border-transparent rounded-xl p-4 focus:ring-primary focus:border-primary outline-none text-ink-blue font-bold transition-all focus:shadow-lg"
-                                placeholder="Technical Architecture Review"
-                                type="text"
-                            />
-                        </div>
-                        <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-ink-blue/40">Details</label>
-                            <textarea
-                                className="w-full bg-off-white border-transparent rounded-xl p-4 focus:ring-primary focus:border-primary outline-none text-ink-blue transition-all focus:shadow-lg"
-                                placeholder="Briefly describe the scale of your project..."
-                                rows={4}
-                            ></textarea>
-                        </div>
-                        <motion.button
-                            className="w-full bg-ink-blue text-white py-5 rounded-xl font-black uppercase tracking-widest hover:bg-primary transition-colors flex items-center justify-center gap-3"
+                    <div className="space-y-6 flex h-full flex-col justify-center">
+                        <p className="text-ink-blue/70 font-medium text-lg text-center mb-4">
+                            Ready to discuss your next project? Pick a time that works for you.
+                        </p>
+                        <motion.a
+                            href="https://cal.com/robin-andrei-serrano-uwsu9b"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full bg-ink-blue text-white py-5 rounded-xl font-black uppercase tracking-widest hover:bg-primary transition-colors flex items-center justify-center gap-3 shadow-lg"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                         >
-                            Initialize Collaboration <span className="material-symbols-outlined">arrow_outward</span>
-                        </motion.button>
-                    </form>
+                            Schedule Sync <span className="material-symbols-outlined">arrow_outward</span>
+                        </motion.a>
+                    </div>
                 </motion.div>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-between items-center py-10 border-t border-black/5 gap-6 text-[10px] font-black uppercase tracking-[0.2em] text-ink-blue/30">            
+            <div className="flex flex-col md:flex-row justify-between items-center py-10 border-t border-black/5 gap-6 text-[10px] font-black uppercase tracking-[0.2em] text-ink-blue/30">
                 <p>© 2026 Robin Andrei Serrano — BUILT FOR PERFORMANCE</p>
                 <div className="flex gap-8">
                     <a className="hover:text-primary transition-colors" href="#">LinkedIn</a>
